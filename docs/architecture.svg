@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" font-family="'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#64748B"/>
+    </marker>
+    <marker id="arrA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#15803D"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="460" fill="#FFFFFF"/>
+
+  <!-- 标题 -->
+  <text x="40" y="32" font-size="19" font-weight="700" fill="#0F172A">DeepResearch Agent · 多节点研究流水线</text>
+  <text x="40" y="56" font-size="11.5" fill="#64748B">查询拆解 → 多路检索 → 覆盖度聚合 → 引用约束合成 → 质量自检重试 → 报告导出</text>
+
+  <!-- LLM 抽象接口带 -->
+  <rect x="40" y="72" width="800" height="36" rx="8" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.2"/>
+  <text x="440" y="94" font-size="11.5" fill="#5B21B6" text-anchor="middle">LLMClient 抽象接口：OpenAI 兼容 API（DRA_MODE=api）｜ 离线确定性降级（无 API Key 可完整复现）｜ 网络失败同样降级并记入 Trace</text>
+  <line x1="228" y1="108" x2="228" y2="128" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <path d="M820 108 V120 H700 V128" fill="none" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+
+  <!-- 第一行：输入 → 拆解 → 检索 → 聚合 → 合成 -->
+  <rect x="40" y="132" width="100" height="68" rx="8" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.2"/>
+  <text x="90" y="162" font-size="12.5" font-weight="700" fill="#15803D" text-anchor="middle">用户问题</text>
+  <text x="90" y="182" font-size="10" fill="#475569" text-anchor="middle">研究型问题输入</text>
+
+  <rect x="160" y="132" width="136" height="68" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="228" y="157" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">① 查询拆解 plan</text>
+  <text x="228" y="177" font-size="10" fill="#475569" text-anchor="middle">LLM 语义拆解</text>
+  <text x="228" y="191" font-size="10" fill="#475569" text-anchor="middle">离线标点拆解兜底</text>
+
+  <rect x="316" y="132" width="148" height="68" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="390" y="157" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">② 逐题检索 retrieve</text>
+  <text x="390" y="177" font-size="10" fill="#475569" text-anchor="middle">TF-IDF · CJK 二元组</text>
+  <text x="390" y="191" font-size="10" fill="#475569" text-anchor="middle">零第三方依赖</text>
+
+  <rect x="484" y="132" width="148" height="68" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="558" y="157" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">③ 覆盖度聚合</text>
+  <text x="558" y="177" font-size="10" fill="#475569" text-anchor="middle">aggregate · 按覆盖数加权</text>
+  <text x="558" y="191" font-size="10" fill="#475569" text-anchor="middle">去重得全局来源列表</text>
+
+  <rect x="652" y="132" width="148" height="68" rx="8" fill="#EFF6FF" stroke="#3B82F6" stroke-width="1.2"/>
+  <text x="726" y="157" font-size="12" font-weight="700" fill="#1D4ED8" text-anchor="middle">④ 引用约束合成</text>
+  <text x="726" y="177" font-size="10" fill="#475569" text-anchor="middle">synthesize · LLM 生成</text>
+  <text x="726" y="191" font-size="10" fill="#475569" text-anchor="middle">离线抽取兜底 · [n] 引用</text>
+
+  <!-- 第一行箭头 -->
+  <line x1="142" y1="166" x2="156" y2="166" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="298" y1="166" x2="312" y2="166" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="466" y1="166" x2="480" y2="166" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="634" y1="166" x2="648" y2="166" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- 语料标签 -->
+  <rect x="316" y="210" width="148" height="22" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="390" y="225" font-size="10" fill="#475569" text-anchor="middle">语料 data/corpus · 6 篇</text>
+  <line x1="390" y1="210" x2="390" y2="204" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arr)"/>
+
+  <!-- 第二行：自检 / 报告 / 降级 -->
+  <rect x="40" y="252" width="200" height="68" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="56" y="274" font-size="11.5" font-weight="700" fill="#334155">硬约束</text>
+  <text x="56" y="292" font-size="10" fill="#475569">· 引用缺失/非法 → 自检不通过</text>
+  <text x="56" y="306" font-size="10" fill="#475569">· 重试 ≤ max_iterations 轮</text>
+  <text x="56" y="316" font-size="10" fill="#475569">· 降级显式写入 Trace</text>
+
+  <rect x="484" y="252" width="148" height="68" rx="8" fill="#F0FDF4" stroke="#22C55E" stroke-width="1.2"/>
+  <text x="558" y="277" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">⑥ 报告导出 report</text>
+  <text x="558" y="297" font-size="10" fill="#475569" text-anchor="middle">Markdown 报告落盘</text>
+  <text x="558" y="311" font-size="10" fill="#475569" text-anchor="middle">status = ok / degraded</text>
+
+  <rect x="652" y="252" width="148" height="68" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="726" y="277" font-size="12" font-weight="700" fill="#B45309" text-anchor="middle">⑤ 质量自检 critic</text>
+  <text x="726" y="297" font-size="10" fill="#475569" text-anchor="middle">引用编号合法性</text>
+  <text x="726" y="311" font-size="10" fill="#475569" text-anchor="middle">子问题覆盖度</text>
+
+  <!-- 合成 → 自检（下行）/ 自检 → 合成（反馈上行） -->
+  <line x1="700" y1="202" x2="700" y2="248" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="748" y1="250" x2="748" y2="206" stroke="#B45309" stroke-width="1.4" marker-end="url(#arrA)"/>
+  <text x="660" y="240" font-size="10" fill="#B45309" text-anchor="end">未通过：携带问题清单重试</text>
+
+  <!-- 自检 → 报告 -->
+  <line x1="650" y1="286" x2="636" y2="286" stroke="#15803D" stroke-width="1.4" marker-end="url(#arrG)"/>
+  <text x="643" y="278" font-size="10" fill="#15803D" text-anchor="middle">通过</text>
+
+  <!-- 超限降级 -->
+  <line x1="726" y1="322" x2="726" y2="326" stroke="#64748B" stroke-width="1.4" marker-end="url(#arr)"/>
+  <rect x="652" y="330" width="148" height="46" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2"/>
+  <text x="726" y="350" font-size="11" font-weight="700" fill="#B91C1C" text-anchor="middle">超限降级 degraded</text>
+  <text x="726" y="366" font-size="10" fill="#475569" text-anchor="middle">显式产出，不静默吞掉问题</text>
+
+  <!-- Trace 贯穿带 -->
+  <rect x="40" y="396" width="800" height="38" rx="8" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="440" y="420" font-size="11" fill="#334155" text-anchor="middle">RunTrace 贯穿全流程：span 状态 / 耗时 / 输入输出指纹 → trace.jsonl + summary.json ｜ 离线降级显式标记，不静默吞掉问题</text>
+</svg>
