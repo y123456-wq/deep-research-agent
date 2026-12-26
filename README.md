@@ -97,10 +97,23 @@ python -m dra "你的研究问题"
 
 规划与合成两个节点会走真实 LLM；网络失败时同样降级为离线实现并在 Trace 中标记。
 
+## 引用覆盖率
+
+报告末尾会输出可归档、可对比的引用覆盖指标（由 `critic.citation_stats` 计算）：
+
+```
+- citation_coverage: 2/2（100% 子问题有引用覆盖）
+- cited_sources: 4/4
+```
+
+- `covered_subquestions / total_subquestions`：至少有一条检索结果被合法引用到的子问题占比；
+- `cited_sources / total_sources`：被合法引用到的去重来源占比；
+- 越界引用编号不计入统计。真实运行示例见 `docs/sample-report.md`。
+
 ## 测试
 
-22 个用例，覆盖正常流程与异常路径：引用编号非法、子问题覆盖不足、空/过短内容、
-重试一轮后恢复、达到重试上限降级、两次运行结果一致、Trace 必须记录降级。
+26 个用例，覆盖正常流程与异常路径：引用编号非法、子问题覆盖不足、空/过短内容、
+重试一轮后恢复、达到重试上限降级、两次运行结果一致、引用覆盖率统计、Trace 必须记录降级。
 
 ```bash
 python -m unittest discover -s tests -v
@@ -117,13 +130,14 @@ deep-research-agent/
 │   ├── planner.py      # 查询拆解
 │   ├── retriever.py    # 检索 + 覆盖度加权聚合
 │   ├── synthesizer.py  # 引用约束合成 / 离线抽取式合成
-│   ├── critic.py       # 质量自检：引用合法性 + 覆盖度
+│   ├── critic.py       # 质量自检：引用合法性 + 覆盖度 + 引用覆盖率统计
 │   ├── report.py       # Markdown 报告组装与落盘
 │   ├── trace.py        # Run 级 Trace（span/状态/指纹）
 │   ├── graph.py        # 编排与重试策略
 │   └── __main__.py     # CLI
 ├── data/corpus/        # 6 篇 Agent 工程主题离线语料
-└── tests/              # 22 个单元测试
+├── docs/sample-report.md  # 真实离线运行归档（含引用覆盖率）
+└── tests/              # 26 个单元测试
 ```
 
 ## 路线图
@@ -136,3 +150,16 @@ deep-research-agent/
 ## License
 
 MIT
+
+## 开源与验证
+
+### 本地复现
+
+- `python -m unittest discover -s tests -v`
+- `python -m dra --help`
+
+持续集成配置见本仓库 Actions 页。
+
+### 适用边界
+
+默认零第三方依赖、离线确定性降级模式；配置 OpenAI 兼容接口后切换真实 LLM，检索为自实现 TF-IDF + CJK 二元组。

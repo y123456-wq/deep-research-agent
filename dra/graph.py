@@ -83,5 +83,6 @@ def run_research(
             status=status,
             iterations=iterations,
             trace_summary=trace.summary(),
+            citation_stats=critic.citation_stats(synthesis.citations, sources, retrievals),
         )
     return report

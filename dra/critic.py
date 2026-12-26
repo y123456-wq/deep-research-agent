@@ -40,3 +40,31 @@ def critique(
         if not any(chunk.doc_id in cited_doc_ids for chunk in retrieval.chunks):
             issues.append(f"子问题缺少引用覆盖: {retrieval.sub_question[:30]}")
     return Critique(ok=not issues, issues=tuple(issues))
+
+
+def citation_stats(
+    citations: tuple[int, ...],
+    sources: list[Chunk],
+    retrievals: list[Retrieval],
+) -> dict:
+    """统计引用覆盖情况，作为可落盘、可对比的报告指标。
+
+    - cited_sources / total_sources：被合法引用到的去重来源数占比
+    - covered_subquestions / total_subquestions：至少有一条检索结果被引用到的子问题占比
+    无效编号（越界）不计入统计。
+    """
+    valid = {c for c in citations if 1 <= c <= len(sources)}
+    cited_doc_ids = {sources[c - 1].doc_id for c in valid}
+    covered = sum(
+        1
+        for retrieval in retrievals
+        if any(chunk.doc_id in cited_doc_ids for chunk in retrieval.chunks)
+    )
+    total_q = len(retrievals)
+    return {
+        "cited_sources": len(cited_doc_ids),
+        "total_sources": len(sources),
+        "covered_subquestions": covered,
+        "total_subquestions": total_q,
+        "subquestion_coverage": round(covered / total_q, 4) if total_q else 0.0,
+    }
