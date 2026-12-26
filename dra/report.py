@@ -18,6 +18,7 @@ class ResearchReport:
     status: str = "ok"
     iterations: int = 1
     trace_summary: dict = field(default_factory=dict)
+    citation_stats: dict = field(default_factory=dict)
 
     def render_markdown(self) -> str:
         lines = [
@@ -40,6 +41,13 @@ class ResearchReport:
             f"- spans: {self.trace_summary.get('span_count', 0)}"
             f"（降级 {self.trace_summary.get('degraded_count', 0)} 次）",
         ]
+        if self.citation_stats:
+            st = self.citation_stats
+            lines += [
+                f"- citation_coverage: {st.get('covered_subquestions', 0)}/{st.get('total_subquestions', 0)}"
+                f"（{st.get('subquestion_coverage', 0.0):.0%} 子问题有引用覆盖）",
+                f"- cited_sources: {st.get('cited_sources', 0)}/{st.get('total_sources', 0)}",
+            ]
         return "\n".join(lines) + "\n"
 
     def write(self, path: str | Path) -> Path:
